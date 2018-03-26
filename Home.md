@@ -9,4 +9,4 @@ Basic Mix methods are available since `v1.0` and extend `Promise` functionalitie
 
 # Mux / DeMux
 Since `v1.3` the module features `mux` and `deMux` functionalities which let you use all the mix functions simultaneously on a series of `Promise`s originated from a input collection.
-See this wiki page for more details on Mux/DeMux.
+See [this wiki page](https://github.com/Onheiron/promise-mix/wiki/Mux-DeMux) for more details on Mux/DeMux.

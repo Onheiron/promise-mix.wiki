@@ -107,6 +107,8 @@ Output:
 }
 ```
 
+When this happens, the module will issue a Warning if in develop environment to warn the developer of this particular behaviour.
+
 # Concatenation
 
 There's also a `somePromise._aggregate()` method which can be called on a `Promise` instance to inject its downstream directly as the aggregation init:

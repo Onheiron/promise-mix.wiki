@@ -1,5 +1,5 @@
 # Basics
-The `Promise.merge({...})` function accepts as argument an Array whose items are `Promise`s:
+The `Promise.merge([...])` function accepts as argument an Array whose items are `Promise`s:
 
 ```javascript
 const { userId } = req.params;

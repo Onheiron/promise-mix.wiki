@@ -1,13 +1,13 @@
 # Basics
-The `Promise.combine({...})` function accepts as argument a JSON Object whose fields are _functions returning promises_ and will pass an aggregate the down-stream values of previous `Promise`s as input to the next function:
+The `Promise.combine({...})` function accepts as argument a JSON Object whose fields are _functions returning promises_ and will pass down-stream values of previous `Promise`s as input to the next function:
 
 ```javascript
 const { userName } = req.params;
 Promise.combine({
     user: () => User.findOne({name: userName}),
     posts: ({user}) => Post.find({author: user.id})
-}).then((aggregate) => {
-    res.send(aggregate);
+}).then((combined) => {
+    res.send(combined);
 })
 ```
 
@@ -28,8 +28,8 @@ const { userName } = req.params;
 Promise.fCombine({
     user: (init, done) => User.findOne({name: userName}, done),
     posts: ({user}, done) => Post.find({author: user.id}, done)
-}).then((aggregate) => {
-    res.send(aggregate);
+}).then((combined) => {
+    res.send(combined);
 })
 ```
 
@@ -46,8 +46,8 @@ Promise.combine({
         posts: () => Post.find({author: user.id}),
         likes: ({posts}) => Like.find({post: { $in: posts }})
     })
-}).then((aggregate) => {
-    res.send(aggregate);
+}).then((combined) => {
+    res.send(combined);
 })
 ```
 
@@ -74,8 +74,8 @@ Promise.combine({
         posts: () => Post.find({author: user.id}),
         activities: ({posts}) => Activity.find({user: user.id})
     })
-}, { name: userName }).then((aggregate) => {
-    res.send(aggregate);
+}, { name: userName }).then((combined) => {
+    res.send(combined);
 })
 ```
 
@@ -94,18 +94,18 @@ This would output:
 
 ## Non-Object Initialising & Dev Worning
 
-If the value you pass as initial value is not an `Object` (e.g. an `Array`, a `string`, a `number`...), then you'll find that value in an `_init` field of the aggregate output:
+If the value you pass as initial value is not an `Object` (e.g. an `Array`, a `string`, a `number`...), then you'll find that value in an `_init` field of the combined output:
 
 ```javascript
 const { userName } = req.params;
 Promise.combine({
     user: ({_init}) => User.findOne({name: _init}),
-    feeds: ({user}) => Promise.aggregate({
+    feeds: ({user}) => Promise.combine({
         posts: () => Post.find({author: user.id}),
         activities: ({posts}) => Activity.find({user: user.id})
     })
-}, userName).then((aggregate) => {
-    res.send(aggregate);
+}, userName).then((combined) => {
+    res.send(combined);
 })
 ```
 
@@ -133,12 +133,12 @@ const { userName } = req.params;
 Promise.resolve({ name: userName })
   ._combine({
     user: ({name}) => User.findOne({name}),
-    feeds: ({user}) => Promise.aggregate({
+    feeds: ({user}) => Promise.combine({
         posts: () => Post.find({author: user.id}),
         activities: ({posts}) => Activity.find({user: user.id})
     })
-  }).then((aggregate) => {
-    res.send(aggregate);
+  }).then((combined) => {
+    res.send(combined);
   })
 ```
 
@@ -155,19 +155,19 @@ Will output:
 }
 ```
 
-As for regular initialisation, non-object down-streams will be put into an `_init` field of the output aggregate:
+As for regular initialisation, non-object down-streams will be put into an `_init` field of the output combine:
 
 ```javascript
 const { userName } = req.params;
 Promise.resolve(userName)
   ._combine({
     user: ({_init}) => User.findOne({name: _init}),
-    feeds: ({user}) => Promise.aggregate({
+    feeds: ({user}) => Promise.combine({
         posts: () => Post.find({author: user.id}),
         activities: ({posts}) => Activity.find({user: user.id})
     })
-  }).then((aggregate) => {
-    res.send(aggregate);
+  }).then((combined) => {
+    res.send(combined);
   })
 ```
 

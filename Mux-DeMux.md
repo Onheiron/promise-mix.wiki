@@ -95,9 +95,7 @@ Promise.resolve({ small: 1, medium: 10, big: 100 })
       twice: ({once}) => Promise.resolve(once*2),
       trice: ({once}) => Promise.resolve(once*3)
     })
-    .deMux((numbers) => {
-      return Promise.resolve(numbers);
-    });
+    .deMux();
   }).then((numbers) => {
     res.send(numbers);
   });

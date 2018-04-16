@@ -1,3 +1,8 @@
+# Dictionary
+
+Here you can find the complete dictionary of alphabetically ordered methods with a short description.
+Stay tuned for future details.
+
 # Basic Mix
 
 Basic Mix methods are available since `v1.0` and extend `Promise` functionalities for a cleaner composition:

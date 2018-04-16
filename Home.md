@@ -1,6 +1,6 @@
 # Dictionary
 
-Here you can find the complete dictionary of alphabetically ordered methods with a short description.
+[In the Dictionary Page](https://github.com/Onheiron/promise-mix/wiki/Dictionary) you can find the complete dictionary of alphabetically ordered methods with a short description.
 Stay tuned for future details.
 
 # Basic Mix

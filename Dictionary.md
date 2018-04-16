@@ -12,16 +12,16 @@ I hope this will get longer and longer, covering pretty much any letter.
 * **check:** Forces a rejection if the down-stream doesn't match a given condition.
 * **checkAndRevive:** Stops the downstream if it doesn't match a given condition and resolve with a new default value instead.
 * **clean:** Removes any undefined, null or empty field or item in the down-stream.
-* **combine:** Like `aggregate`, but values are functions that return Promises and successive functions may access previous results as inputs.
+* **[combine](https://github.com/Onheiron/promise-mix/wiki/Combine):** Like `aggregate`, but values are functions that return Promises and successive functions may access previous results as inputs.
 
 ## D
 
-* **deMux:** Merges back muxed Promises executing a `Promise.all` with all the Promises in the original pool if an array was given as `mux` input, or a `Promise.aggregate` if an object was given as input.
+* **[deMux](https://github.com/Onheiron/promise-mix/wiki/Mux-DeMux):** Merges back muxed Promises executing a `Promise.all` with all the Promises in the original pool if an array was given as `mux` input, or a `Promise.aggregate` if an object was given as input.
 
 ## F
 
-* **fCombine:** Like `combine`, but accepts functions with callback pattern instead of functions returning promises.
-* **fReduce:** Like `reduce`, but accepts functions with callback pattern instead of functions returning promises.
+* **[fCombine](https://github.com/Onheiron/promise-mix/wiki/Combine):** Like `combine`, but accepts functions with callback pattern instead of functions returning promises.
+* **[fReduce](https://github.com/Onheiron/promise-mix/wiki/Reduce):** Like `reduce`, but accepts functions with callback pattern instead of functions returning promises.
 * **filter:** Filters out the down-streams of muxed Promises setting them to undefined.
 
 ## L
@@ -32,8 +32,8 @@ I hope this will get longer and longer, covering pretty much any letter.
 ## M
 
 * **map:** Converts items in a down-stream array or object into a series of muxed Promises, transforms them based on a given function and then merges back their down-streams into a single promise.
-* **merge:** Like `Promise.all`, but flattens the results of an array of Promises into a single array.
-* **mux:** beaks an array or an object into a series of simultaneous Promise chains each one starting with one item as input. These simultaneous Promises may be chained independently using other chaining methods of this library, as well as the `then` method.
+* **[merge](https://github.com/Onheiron/promise-mix/wiki/Merge):** Like `Promise.all`, but flattens the results of an array of Promises into a single array.
+* **[mux](https://github.com/Onheiron/promise-mix/wiki/Mux-DeMux):** beaks an array or an object into a series of simultaneous Promise chains each one starting with one item as input. These simultaneous Promises may be chained independently using other chaining methods of this library, as well as the `then` method.
 
 ## O
 
@@ -41,7 +41,7 @@ I hope this will get longer and longer, covering pretty much any letter.
 
 ## R
 
-* **reduce:** Like `combine`, but uses an array of functions returning promises instead of an object and passes the result of each one only to the next one.
+* **[reduce](https://github.com/Onheiron/promise-mix/wiki/Reduce):** Like `combine`, but uses an array of functions returning promises instead of an object and passes the result of each one only to the next one.
 * **revive:** Revives a rejected Promise, down-streaming the error or a default value if given.
 
 ## S

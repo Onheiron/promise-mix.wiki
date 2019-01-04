@@ -1,5 +1,5 @@
 # Basics
-The `Promise.merge([...])` function accepts as argument a JSON Array whose items are _functions returning promises_ and will pass down-stream the value of a `Promise` as input to the next function:
+The `Promise.reduce([...])` function accepts as argument a JSON Array whose items are _functions returning promises_ and will pass down-stream the value of a `Promise` as input to the next function:
 
 ```javascript
 const { userName } = req.params;

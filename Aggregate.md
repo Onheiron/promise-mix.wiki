@@ -1,3 +1,6 @@
+# Deprecated since 1.8
+Version 1.8 introduces the concept of **Operation** which wraps any kind of value (fixed values, functions, promises and other operations). Thanks to this, you can now pass any **Operation** to basic promise-mix methods so the previous difference between `aggregate` and `combine` is now gone, so we suggest to always use [combine](https://github.com/Onheiron/promise-mix/wiki/Aggregate/_edit).
+
 # Basics
 The `Promise.aggregate({...})` function accepts as argument a JSON Object whose fields are `Promise`s:
 

@@ -3,7 +3,7 @@ I hope this will get longer and longer, covering pretty much any letter.
 
 ## A
 
-* **[aggregate](https://github.com/Onheiron/promise-mix/wiki/Aggregate) (DEPRECATED!):** Takes an object with promises for values and down-streams an object with the same keys as the input one, but with Promises results.
+* **[aggregate](https://github.com/Onheiron/promise-mix/wiki/Aggregate) (Deprecated since 1.8):** Takes an object with promises for values and down-streams an object with the same keys as the input one, but with Promises results.
 * **and:** Creates a promise that succeeds only if each given promise resolves with a value that verifies a given `check` function and down-streams a `Promise.all` of the checked Promises. If any Promise rejects no further Promise will be evaluated.
 * **aside:** Executes some Promise in-between the down-stream, but discards its result and keeps down-streaming the original value. You can opt to even disregard any rejection of this aside Promise.
 
